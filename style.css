@@ -1,0 +1,136 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+:root {
+   --purple-50:  hsl(260, 100%, 95%);
+   --purple-300:  hsl(264, 82%, 80%);
+   --purple-500:  hsl(263, 55%, 52%);
+
+   --white:  hsl(0, 0%, 100%);
+   --grey-100:  hsl(214, 17%, 92%);
+   --grey-200:  hsl(0, 0%, 81%);
+   --grey-400:  hsl(224, 10%, 45%);
+   --grey-500:  hsl(217, 19%, 35%);
+   --dark-blue:  hsl(219, 29%, 14%);
+   --black:  hsl(0, 0%, 7%);
+
+   --font-barlow: 'Barlow Semi Condensed', sans-serif;
+}
+
+body {
+    font-family: var(--font-barlow);
+    background-color: var(--purple-50);
+    font-size: 13px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.content {
+    display: grid;
+    gap: 24px;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.card {
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 40px 40px 50px -30px var(--black);
+    display: flex;
+    flex-direction: column;
+}
+
+.card__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.card__user-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.4;
+}
+
+.card__avatar{
+    width: 33px;
+    border-radius: 50%;
+    border: 2px solid var(--white);
+}
+
+.card__name{
+    font-size: 13px;
+    font-weight: 600;
+    color: inherit;
+}
+
+.card__status {
+    font-size: 11px;
+    opacity: 0.5;
+}
+
+.card__lead {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    z-index: 1;
+}
+
+.card__quote {
+    font-size: 13px;
+    line-height: 1.5;
+    opacity: 0.7;
+}
+
+
+.card-daniel {
+  background-color: var(--purple-500);
+  color: var(--white);
+  background-image: url('./images/bg-pattern-quotation.svg');
+  background-repeat: no-repeat;
+  background-position: top 0 right 20%;
+}
+
+.card-jonathan { background-color: var(--grey-500); color: var(--white); }
+.card-jeanette { background-color: var(--white); color: var(--grey-500); }
+.card-patrick { background-color: var(--dark-blue); color: var(--white); }
+.card-kira { background-color: var(--white); color: var(--grey-500); }
+
+
+@media (min-width: 1000px) {
+    .content{
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-areas: 
+        "daniel daniel jonathan kira"
+        "jeanette patrick patrick kira";
+    }
+
+    .card-daniel {
+        grid-area: daniel;
+    }
+    .card-jonathan {
+        grid-area: jonathan;
+    }
+    .card-kira {
+        grid-area: kira;
+    }
+    .card-patrick {
+        grid-area: patrick;
+    }
+    .card-jeanette {
+        grid-area: jeanette;
+    }
+}
+
+
+
+
